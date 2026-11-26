@@ -5,10 +5,12 @@ services:
       - "1935:1935"
       - "8892:8892"
       - "8892:8892/udp"
-  # proxy:
-  #   image: nginx
-  #   ports:
-  #     - "8080:80"
-  #   depends_on:
-  #     media:
-  #       condition: service_started
+  proxy:
+    image: nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/usr/share/nginx/html/:ro
+    depends_on:
+      media:
+        condition: service_started
