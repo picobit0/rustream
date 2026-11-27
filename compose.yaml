@@ -1,6 +1,6 @@
 services:
   media:
-    image: bluenviron/mediamtx
+    image: bluenviron/mediamtx:latest-ffmpeg
     environment:
       - MTX_WEBRTCADDITIONALHOSTS=127.0.0.1
       - MTX_WEBRTCLOCALTCPADDRESS=:8189
@@ -9,12 +9,19 @@ services:
       - "8889:8889"
       - "8189:8189/udp"
       - "8189:8189/tcp"
+    volumes:
+      - ./media/mediamtx.yml:/mediamtx.yml:ro
+      - ./static/previews:/previews
   proxy:
     image: nginx
     ports:
       - "8080:80"
     volumes:
-      - ./src:/usr/share/nginx/html/:ro
+      - ./static:/usr/share/nginx/html/:ro
     depends_on:
       media:
         condition: service_started
+  api:
+    build: ./web
+    volumes:
+      - ./web/api:/var/www/html/:ro

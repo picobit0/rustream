@@ -1,0 +1,11 @@
+pathDefaults:
+  runOnAvailable: >
+    sh -c '
+    while true; do
+      mkdir -p "/previews/$(dirname "$MTX_PATH")"
+      ffmpeg -loglevel error -rtsp_transport tcp -i "rtsp://127.0.0.1:8554/$MTX_PATH" -frames:v 1 -q:v 3 -update true -y "/previews/$MTX_PATH.tmp.jpg" && mv "/previews/$MTX_PATH.tmp.jpg" "/previews/$MTX_PATH.jpg"
+      sleep 5
+    done'
+
+paths:
+  all_others:
