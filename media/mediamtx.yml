@@ -1,3 +1,6 @@
+authMethod: http
+authHTTPAddress: http://auth/media_auth.php
+
 pathDefaults:
   runOnAvailable: >
     sh -c '
@@ -8,4 +11,4 @@ pathDefaults:
     done'
 
 paths:
-  all_others:
+  ~^live/([a-zA-Z0-9]+)$:
