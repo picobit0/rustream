@@ -1,0 +1,64 @@
+import { getUser } from "./auth.js"
+import { request } from "./restApi.js";
+import { connectTo } from "./viewer.js";
+
+async function publishStream(is_public) {
+    if (!stream)
+        return;
+
+    request("/api/publish_stream", "POST", {
+        link: stream.link,
+        title: getTitle(),
+        public: is_public
+    })
+    .then(() => window.location.href = `/watch?stream=${stream.link}`)
+    .catch((err) => console.error(err));
+}
+
+async function stopStream() {
+    request("/api/end_stream", "POST", {
+        link: stream.link
+    })
+    .then(() => window.location.href = `/`)
+    .catch((err) => console.error(err));
+}
+
+function getTitle() {
+    return "new stream";
+}
+
+function formatLink(link) {
+    const url = new URL(`/live/${link}/whip`, window.location);
+    url.port = 8889;
+    return url.toString();
+}
+
+function initField(link, text, data) {
+    link.textContent = `${text}: ${data}`;
+    link.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(data);
+    });
+}
+
+const user = await getUser();
+if (!user)
+    window.location.href = "/login?then=stream";
+
+const stream = await request("/api/create_stream", "POST", {
+    title: getTitle()
+});
+
+const streamLink = document.getElementById("stream-link");
+const streamKey = document.getElementById("stream-key");
+
+initField(streamLink, "Сервер", formatLink(stream.link));
+initField(streamKey, "Токен", stream.stream_key);
+
+document.getElementById("public-button").addEventListener("click", () => publishStream(true));
+document.getElementById("private-button").addEventListener("click", () => publishStream(false));
+document.getElementById("stop-button").addEventListener("click", () => stopStream());
+
+console.log(stream);
+console.log(stream.link);
+connectTo(stream.link);

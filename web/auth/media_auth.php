@@ -9,7 +9,6 @@ if (!$payload) {
 
 $action = $payload['action'] ?? '';
 $path   = $payload['path'] ?? '';
-$query  = $payload['query'] ?? '';
 
 $ip = $payload['ip'] ?? '';
 if (in_array($ip, ['127.0.0.1', '::1'], true)) {
@@ -25,15 +24,13 @@ if (!preg_match('#^live/([a-zA-Z0-9]+)$#', $path, $matches)) {
 $link = $matches[1];
 $stream = Stream::findByLink($link);
 
-if (!$stream) {
+if (!$stream || !$stream->is_live) {
     http_response_code(404);
     exit;
 }
 
-parse_str($query, $queryParams);
-
 if ($action === 'publish') {
-    $providedKey = $queryParams['key'] ?? '';
+    $providedKey = $payload['token'] ?? '';
     if (hash_equals($stream->stream_key, $providedKey)) {
         http_response_code(200);
         exit;

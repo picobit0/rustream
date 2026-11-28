@@ -30,7 +30,7 @@
  */
 
 /** WebRTC/WHEP reader. */
-class MediaMTXWebRTCReader {
+export class MediaMTXWebRTCReader {
   static #RETRY_PAUSE = 2000;
 
   #conf;

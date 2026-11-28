@@ -13,12 +13,11 @@ if ($login === '' || $password === '') {
 
 $user = User::findByLogin($login);
 
-// Use generic error message to prevent username enumeration
 if (!$user || !$user->verifyPassword($password)) {
     json_response(['error' => 'Invalid login or password'], 401);
 }
 
-$ttl = 86400; // 24 hours
+$ttl = 86400;
 $session = Session::create($user->id, $ttl);
 set_session_cookie($session->id, $ttl);
 

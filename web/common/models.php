@@ -226,6 +226,27 @@ class Stream {
         $this->is_live = $isLive;
     }
 
+    public function setTitle(bool $title): void {
+        $db = get_db();
+        $stmt = $db->prepare("UPDATE streams SET title = ? WHERE id = ?");
+        $stmt->bind_param('si', $title, $this->id);
+        $stmt->execute();
+        $stmt->close();
+
+        $this->title = $title;
+    }
+
+    public function setPublic(bool $isPublic): void {
+        $db = get_db();
+        $val = $isPublic ? 1 : 0;
+        $stmt = $db->prepare("UPDATE streams SET is_public = ? WHERE id = ?");
+        $stmt->bind_param('ii', $val, $this->id);
+        $stmt->execute();
+        $stmt->close();
+
+        $this->is_public = $isPublic;
+    }
+
     public function toPublicArray(): array {
         $data = [
             'id'            => $this->id,

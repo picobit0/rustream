@@ -3,11 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Rustream: Главная</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <script type="module" src="js/main.js" defer></script>
+    <script type="module" src="js/auth.js" defer></script>
 </head>
 <body>
-    <iframe src="http://localhost:8889/live/aboba" scrolling="no" class="player"></iframe>
-    <img src="previews/stream.jpg">
+    <div id="auth-bar"></div>
+
+    <div class="title-card">
+        <h1>Rustream</h1>
+        <p>Новое решение в области онлайн-трансляций</p>
+    </div>
+
+    <a href="stream"><button>Запустить трасляцию</button></a>
+
+    <h2>Текущие трансляции</h2>
+    <div id="stream-root">
+    </div>
 </body>
 </html>

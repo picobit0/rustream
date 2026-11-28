@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rustream: Запуск трансляции</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <script type="module" src="js/stream.js" defer></script>
+    <script type="module" src="js/auth.js" defer></script>
+</head>
+<body>
+    <div id="auth-bar"></div>
+    <h1>Трансляция</h1>
+
+    <a href="" id="stream-link" class="copyfield"></a>
+    <a href="" id="stream-key" class="copyfield"></a>
+
+    <video id="stream-viewer" class="stream-preview" autoplay playsinline></video>
+
+    <button id="public-button">Запустить публично</button>
+    <button id="private-button">Запустить приватно</button>
+    <button id="stop-button">Остановить трансляцию</button>
+</body>
+</html>

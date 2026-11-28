@@ -13,6 +13,4 @@ if (!$stream) {
     json_response(['error' => 'Stream not found'], 404);
 }
 
-json_response([
-    'stream' => $stream->toPublicArray(),
-]);
+json_response($stream->toPublicArray());
