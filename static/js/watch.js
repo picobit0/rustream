@@ -14,6 +14,9 @@ const stream = await request("/api/get_stream", "GET", {
     link: link
 });
 
+document.getElementById("stream-title").textContent = stream.title;
+document.getElementById("stream-author").textContent = stream.author;
+
 const user = await getUser();
 
 const viewer = document.getElementById("stream-viewer");

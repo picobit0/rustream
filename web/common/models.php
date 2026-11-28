@@ -226,7 +226,7 @@ class Stream {
         $this->is_live = $isLive;
     }
 
-    public function setTitle(bool $title): void {
+    public function setTitle(string $title): void {
         $db = get_db();
         $stmt = $db->prepare("UPDATE streams SET title = ? WHERE id = ?");
         $stmt->bind_param('si', $title, $this->id);

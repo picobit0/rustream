@@ -13,15 +13,24 @@
 </head>
 <body>
     <div id="auth-bar"></div>
-    <h1>Трансляция</h1>
+    <h2><a href="/">Rustream</a></h2>
 
-    <a href="" id="stream-link" class="copyfield"></a>
-    <a href="" id="stream-key" class="copyfield"></a>
+    <div class="stream-panel">
+        <video id="stream-viewer" class="stream-preview" autoplay playsinline></video>
 
-    <video id="stream-viewer" class="stream-preview" autoplay playsinline></video>
+        <form id="config-panel">
+            <p>Название
+                <input type="text" name="" id="stream-title" value="Новая трансляция" minlength="1" maxlength="100">
+            </p>
 
-    <button id="public-button">Запустить публично</button>
-    <button id="private-button">Запустить приватно</button>
-    <button id="stop-button">Остановить трансляцию</button>
+            <p class="subscript">Подключитесь к трансляции перед публикацией</p>
+            <p>Сервер: <a href="" id="stream-link" class="copyfield"></a></p>
+            <p>Токен: <a href="" id="stream-key" class="copyfield"></a></p>
+
+            <button type="submit" name="action" value="public">Запустить публично</button>
+            <button type="submit" name="action" value="private">Запустить приватно</button>
+            <button id="stop-button">Остановить трансляцию</button>
+        </form>
+    </div>
 </body>
 </html>

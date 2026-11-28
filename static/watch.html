@@ -13,9 +13,13 @@
 </head>
 <body>
     <div id="auth-bar"></div>
-    <h1>Трансляция</h1>
-
-    <iframe id="stream-viewer" src=""></iframe>
+    <h2><a href="/">Rustream</a></h2>
+    <iframe id="stream-viewer" src="" allowfullscreen></iframe>
+    <h2 id="stream-title"></h2>
+    <div class="user-bar">
+        <img src="/assets/userIcon.png" class="user-icon"/>
+        <p id="stream-author"></p>
+    </div>
     <button id="stop-button">Остановить трансляцию</button>
 </body>
 </html>

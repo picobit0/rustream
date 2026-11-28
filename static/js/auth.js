@@ -23,17 +23,24 @@ async function drawAuthBar() {
     const auth = document.getElementById("auth-bar");
     if (!auth) return;
 
+    const userIcon = document.createElement("img");
     const authUser = document.createElement("p");
     const authButton = document.createElement("button");
+    auth.appendChild(userIcon);
     auth.appendChild(authUser);
     auth.appendChild(authButton);
+
+    userIcon.src = "/assets/userIcon.png";
+    userIcon.classList.add("user-icon");
 
     authButton.textContent = "Войти";
     authButton.onclick = login;
     
     getUser().then((user) => {
-        if (!user)
+        if (!user) {
+            userIcon.remove();
             return;
+        }
         authUser.textContent = user.login;
         authButton.textContent = "Выйти";
         authButton.onclick = logout;

@@ -4,24 +4,52 @@
 
 :root {
     --bg-dark: #1a1818;
-    --bg-light: #522a2a;
+    --bg-light: #534d4d69;
     --text-light: #f3f3e7;
     --text-dark: #a0908b;
     --accent-light: #f85953;
+    --accent-hover: #ff7a76;
+    --accent-dark: #922828;
+    --accept-light: #c4ff3c;
 
     font-family: "PT Sans", sans-serif;
 
     color: var(--text-light);
 }
 
-h1, h2 {
+h1, h2, h3 {
     font-family: "Unbounded", sans-serif;
 }
 
 body {
     display: flex;
     flex-direction: column;
+    margin: 0;
+    padding: 10px;
     background-color: var(--bg-dark);
+    z-index: -2;
+
+    &::before {
+        content: "";
+        pointer-events: none;
+        background-image: linear-gradient(#00000096, transparent);
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
+
+    &::after {
+        content: "";
+        pointer-events: none;
+        background-image: radial-gradient(#a8a8a811 5%, transparent 5%);
+        background-repeat: repeat;
+        background-size: 50px 50px;
+        background-position: 0 0;
+        animation: scroll 20s linear infinite;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
 }
 
 .title-card {
@@ -29,6 +57,7 @@ body {
     flex-direction: column;
     background-color: var(--bg-light);
     border-radius: 5px;
+    padding: 0 20px 0 20px;
 }
 
 #stream-root {
@@ -41,27 +70,159 @@ body {
 .stream-card {
     display: grid;
     grid-auto-flow: column;
-    grid-template-rows: max-content max-content;
+    grid-template-rows: repeat(3, max-content);
     background-color: var(--bg-light);
     border-radius: 5px;
     padding: 5px;
     max-width: 600px;
+    align-items: center;
+    width: revert;
 
-    img {
+    .stream-preview {
         grid-column: 1 / 3;
         aspect-ratio: 16/9;
-        max-width: 100%;
+        width: 100%;
         object-fit: contain;
         background-color: black;
         border-radius: 5px;
     }
 
     h3 {
+        grid-column: 1 / 3;
+        margin-left: 10px;
     }
 }
 
 #stream-viewer {
     aspect-ratio: 1920 / 1080;
-    width: 100%;
     background-color: black;
+}
+
+button {
+    background-color: var(--accent-light);
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    font-weight: bold;
+    margin: 15px;
+
+    box-shadow: 5px 5px 0px var(--bg-dark);
+
+    &:hover {
+        background-color: var(--accent-hover);
+    }
+
+    &:active {
+        background-color: var(--accent-dark);
+    }
+}
+
+#login-form {
+    width: fit-content;
+    min-width: 400px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-light);
+    padding: 20px;
+    border-radius: 5px;
+
+    align-self: center;
+}
+
+#login-log {
+    display: none;
+
+    &.error {
+        display: flex;
+        color: var(--accent-light);
+    }
+}
+
+input {
+    background-color: var(--bg-dark);
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+    color: var(--text-light);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    width: fit-content;
+
+    &:hover {
+        color: var(--text-dark);
+    }
+}
+
+#auth-bar {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    position: absolute;
+    right: 0;
+    padding-right: 20px;
+    pointer-events: none;
+
+    & * {
+        pointer-events: auto;
+    }
+}
+
+.user-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 32px;
+    background-color: var(--text-dark);
+    margin-right: 10px;
+}
+
+.stream-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+
+    & input {
+        margin-left: 10px;
+    }
+
+    & a:active {
+        animation: pulse 0.5s;
+    }
+}
+
+#config-panel {
+    background-color: var(--bg-light);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.user-bar {
+    display: flex;
+    align-items: center;
+}
+
+#stream-viewer {
+    width: 100%;
+    max-width: 900px;
+}
+
+.subscript {
+    font-style: italic;
+    color: var(--text-dark);
+}
+
+@keyframes pulse {
+    0% {
+        color: var(--accept-light);
+    }
+}
+
+@keyframes scroll {
+    0% {
+        background-position: 0 0;
+    } 100% {
+        background-position: 200px 100px;
+    }
 }

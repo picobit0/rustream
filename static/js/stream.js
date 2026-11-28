@@ -24,7 +24,7 @@ async function stopStream() {
 }
 
 function getTitle() {
-    return "new stream";
+    return streamTitle.value;
 }
 
 function formatLink(link) {
@@ -33,13 +33,17 @@ function formatLink(link) {
     return url.toString();
 }
 
-function initField(link, text, data) {
-    link.textContent = `${text}: ${data}`;
+function initField(link, data) {
+    link.textContent = data;
     link.addEventListener("click", (e) => {
         e.preventDefault();
         navigator.clipboard.writeText(data);
     });
 }
+
+const streamLink = document.getElementById("stream-link");
+const streamKey = document.getElementById("stream-key");
+const streamTitle = document.getElementById("stream-title");
 
 const user = await getUser();
 if (!user)
@@ -49,15 +53,18 @@ const stream = await request("/api/create_stream", "POST", {
     title: getTitle()
 });
 
-const streamLink = document.getElementById("stream-link");
-const streamKey = document.getElementById("stream-key");
 
-initField(streamLink, "Сервер", formatLink(stream.link));
-initField(streamKey, "Токен", stream.stream_key);
+initField(streamLink, formatLink(stream.link));
+initField(streamKey, stream.stream_key);
 
-document.getElementById("public-button").addEventListener("click", () => publishStream(true));
-document.getElementById("private-button").addEventListener("click", () => publishStream(false));
 document.getElementById("stop-button").addEventListener("click", () => stopStream());
+document.getElementById("config-panel").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (e.submitter.value === "private")
+        publishStream(false);
+    else if (e.submitter.value === "public")
+        publishStream(true);
+});
 
 console.log(stream);
 console.log(stream.link);
