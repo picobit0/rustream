@@ -18,18 +18,26 @@ docker compose up -d
 *Для демонстрации отправки потока используется открытое ПО [OBS Studio](https://obsproject.com)*
 
 1) Открыть страницу сервиса в браузере
-![](assets/image.png)
+
+    ![](assets/image.png)
 2) Нажать на кнопку "Запустить трансляцию"
-![](assets/image-1.png)
+
+    ![](assets/image-1.png)
 3) Создать/войти в аккаунт
-![](assets/image-2.png)
+
+    ![](assets/image-2.png)
 4) Указать название трансляции, скопировать сервер и токен трансляции
-![](assets/image-3.png)
+
+    ![](assets/image-3.png)
 5) В настройках трансляции OBS указать протокол WHIP, вставить сервер и токен трансляции
-![](assets/image-4.png)
+
+    ![](assets/image-4.png)
 6) Начать трансляцию на главном экране OBS
-![](assets/image-5.png)
+
+    ![](assets/image-5.png)
 7) Убедиться, что трансляция корректно подключилась
-![](assets/image-6.png)
+
+    ![](assets/image-6.png)
 8) Опубликовать трансляцию
-![](assets/image-7.png)
+
+    ![](assets/image-7.png)
